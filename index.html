@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UBLYDOK — каталог ГДЗ</title>
+<style>
+:root{--bg:#090910;--panel:#12121d;--panel2:#191927;--line:#302b48;--purple:#a855f7;--pink:#e879f9;--lime:#c7ff4a;--muted:#a3a3b8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#30204e 0,transparent 38%),var(--bg);color:#f7f5ff;font:15px/1.5 system-ui,Arial,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.logo{font-size:25px;font-weight:950;letter-spacing:1.5px}.logo span{color:var(--lime)}.navlinks{display:flex;gap:22px;color:var(--muted)}a{color:inherit;text-decoration:none}.btn{border:0;border-radius:12px;padding:12px 17px;background:var(--lime);color:#111;font-weight:800;cursor:pointer}.btn.secondary{background:#242238;color:#fff;border:1px solid var(--line)}
+.hero{padding:55px 0 34px}.tag{display:inline-flex;gap:8px;align-items:center;border:1px solid #a855f755;color:var(--pink);border-radius:99px;padding:6px 11px;font-size:11px;font-weight:850;letter-spacing:1px}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.04;letter-spacing:-2.5px;margin:17px 0}h1 em{font-style:normal;color:var(--lime)}h2{font-size:26px;margin:0 0 8px;letter-spacing:-.7px}.muted{color:var(--muted)}
+.hero p{color:var(--muted);max-width:650px;font-size:16px}
+.panel{background:linear-gradient(145deg,#191529,#11111b);border:1px solid #7140a655;border-radius:22px;padding:20px;box-shadow:0 15px 60px #8b5cf611}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}
+input,select{width:100%;background:#0d0d16;color:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;outline:none}
+input:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a855f722}
+.actions{display:flex;gap:10px;margin-top:13px;flex-wrap:wrap}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:23px 0}.stat{background:#ffffff08;border:1px solid #ffffff12;border-radius:12px;padding:9px 13px;color:var(--muted);font-size:13px}.stat b{color:#fff}
+.results-head{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.book{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:17px;min-height:190px;display:flex;flex-direction:column}
+.book .icon{width:42px;height:42px;border-radius:13px;background:#a855f722;display:grid;place-items:center;font-size:21px;margin-bottom:12px}
+.book h3{margin:0 0 5px;font-size:17px}.book p{margin:0;color:var(--muted);font-size:13px}.book .meta{margin-top:auto;padding-top:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{font-size:11px;border:1px solid #a855f755;color:var(--pink);border-radius:99px;padding:5px 8px}
+.empty{border:1px dashed #51466e;border-radius:16px;padding:25px;text-align:center;color:var(--muted);grid-column:1/-1}
+.ai{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin-top:28px}
+.upload{border:1px dashed #8b5cf799;border-radius:16px;padding:20px;text-align:center;background:#0d0c16}
+#preview{max-width:100%;max-height:150px;margin:12px auto 0;display:none;border-radius:10px}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
+footer{border-top:1px solid #ffffff12;padding:25px 0;color:var(--muted);font-size:13px;margin-top:35px}
+@media(max-width:760px){.navlinks{display:none}.filters{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}.ai{grid-template-columns:1fr}}
+@media(max-width:440px){.wrap{padding:0 14px}.filters{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.results-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="nav"><a class="logo" href="#">UBLYD<span>OK</span></a><nav class="navlinks"><a href="#catalog">Каталог</a><a href="#ai">ИИ-помощник</a><a href="#about">О проекте</a></nav><a class="btn" href="#catalog">Найти ГДЗ</a></header>
+<main>
+<section class="hero"><div class="tag">✦ КАТАЛОГ УЧЕБНЫХ РЕШЕНИЙ</div><h1>Найди своё задание.<br><em>Разберись в решении.</em></h1><p>Выбирай класс, предмет и учебник. Ищи по автору, названию или номеру задания. UBLYDOK помогает не просто списать ответ, а понять ход решения.</p>
+<div class="stats"><div class="stat"><b>5–11</b> классы</div><div class="stat"><b>8</b> предметов</div><div class="stat"><b>24/7</b> доступ</div></div></section>
+<section id="catalog" class="panel"><div class="tag">ПОИСК ПО КАТАЛОГУ</div><h2 style="margin-top:10px">Что будем искать?</h2><div class="filters">
+<div><label for="grade">Класс</label><select id="grade"><option value="">Любой класс</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select></div>
+<div><label for="subject">Предмет</label><select id="subject"><option value="">Все предметы</option><option>Алгебра</option><option>Геометрия</option><option>Русский язык</option><option>Литература</option><option>Физика</option><option>Химия</option><option>История</option><option>Английский язык</option></select></div>
+<div><label for="author">Автор учебника</label><input id="author" placeholder="Например, Мерзляк"></div>
+<div><label for="bookname">Название учебника</label><input id="bookname" placeholder="Например, Алгебра"></div>
+<div><label for="task">Номер задания</label><input id="task" inputmode="numeric" placeholder="Например, 410"></div>
+<div style="display:flex;align-items:end"><button class="btn" style="width:100%" onclick="searchBooks()">Найти решения →</button></div>
+</div><div class="actions"><button class="btn secondary" onclick="resetSearch()">Сбросить фильтры</button></div>
+<div class="results-head"><h2 style="font-size:21px">Учебники</h2><span id="count" class="muted" style="font-size:13px">Каталог-пример</span></div>
+<div class="grid" id="bookGrid">
+<article class="book" data-grade="9" data-subject="алгебра" data-author="мерзляк" data-title="алгебра"><div class="icon">∑</div><h3>Алгебра</h3><p>9 класс · Автор: Мерзляк</p><div class="meta"><span class="pill">Карточка-пример</span><span class="muted">→</span></div></article>
+<article class="book" data-grade="9" data-subject="геометрия" data-author="мерзляк" data-title="геометрия"><div class="icon">△</div><h3>Геометрия</h3><p>9 класс · Автор: Мерзляк</p><div class="meta"><span class="pill">Карточка-пример</span><span class="muted">→</span></div></article>
+<article class="book" data-grade="8" data-subject="физика" data-author="" data-title="физика"><div class="icon">⚡</div><h3>Физика</h3><p>8 класс · Автор не указан</p><div class="meta"><span class="pill">Карточка-пример</span><span class="muted">→</span></div></article>
+<article class="book" data-grade="9" data-subject="русский язык" data-author="" data-title="русский язык"><div class="icon">АЯ</div><h3>Русский язык</h3><p>9 класс · Автор не указан</p><div class="meta"><span class="pill">Карточка-пример</span><span class="muted">→</span></div></article>
+<article class="book" data-grade="7" data-subject="история" data-author="" data-title="история"><div class="icon">⌛</div><h3>История</h3><p>7 класс · Автор не указан</p><div class="meta"><span class="pill">Карточка-пример</span><span class="muted">→</span></div></article>
+<article class="book" data-grade="10" data-subject="химия" data-author="" data-title="химия"><div class="icon">⚗</div><h3>Химия</h3><p>10 класс · Автор не указан</p><div class="meta"><span class="pill">Карточка-пример</span><span class="muted">→</span></div></article>
+</div><p class="note">Важно: это демонстрационные карточки для проверки поиска, а не готовые базы ответов. Реальные учебники и решения нужно добавлять отдельно.</p>
+</section>
+<section id="ai" class="ai"><div><div class="tag">ИИ-ПОМОЩНИК</div><h2 style="margin:12px 0">Есть фото задания?</h2><p class="muted">Выбери изображение, чтобы подготовить его к разбору. Отправка и решение ИИ появятся после подключения серверной части.</p><p class="note">Не загружай личные документы или фотографии с персональными данными.</p></div><div class="upload"><div style="font-size:30px">▧</div><b>Добавить фото задания</b><br><input type="file" id="file" accept="image/*"><img id="preview" alt="Предпросмотр задания"><p id="filemsg" class="note">Выбери изображение для предпросмотра</p></div></section>
+<section id="about"><div class="tag">О ПРОЕКТЕ</div><h2 style="margin-top:10px">Не просто ответы. Понимание.</h2><p class="muted">UBLYDOK — учебный проект, который помогает находить материалы и разбираться в сложных темах.</p></section>
+</main><footer><b style="color:#fff">UBLYDOK</b> © 2026 · Учись умнее.</footer></div>
+<script>
+function searchBooks(){const g=document.getElementById('grade').value,s=document.getElementById('subject').value.toLowerCase(),a=document.getElementById('author').value.trim().toLowerCase(),t=document.getElementById('bookname').value.trim().toLowerCase(),task=document.getElementById('task').value.trim();let n=0;document.querySelectorAll('.book').forEach(c=>{const ok=(!g||c.dataset.grade===g)&&(!s||c.dataset.subject===s)&&(!a||c.dataset.author.includes(a))&&(!t||c.dataset.title.includes(t));c.style.display=ok?'':'none';if(ok)n++});document.getElementById('count').textContent=`Найдено карточек: ${n}`+(task?` · задание №${task}: решений пока нет в демо-базе`: '');}
+function resetSearch(){['grade','subject','author','bookname','task'].forEach(id=>document.getElementById(id).value='');searchBooks()}
+['grade','subject','author','bookname','task'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')searchBooks()}));
+document.getElementById('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const img=document.getElementById('preview');img.src=URL.createObjectURL(f);img.style.display='block';document.getElementById('filemsg').textContent='Выбрано: '+f.name+' — отправка пока не подключена.'});
+</script></body></html>
